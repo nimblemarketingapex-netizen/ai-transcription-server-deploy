@@ -1,0 +1,14 @@
+[Unit]
+Description=Nimble Local STT Worker
+After=network.target redis.service
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/nimble-stt
+EnvironmentFile=/etc/nimble-stt/nimble-stt.env
+ExecStart=/opt/nimble-stt/.venv/bin/python -m deploy.local_stt_service.worker
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target

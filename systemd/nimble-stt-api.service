@@ -1,0 +1,14 @@
+[Unit]
+Description=Nimble Local STT API
+After=network.target redis.service
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/nimble-stt
+EnvironmentFile=/etc/nimble-stt/nimble-stt.env
+ExecStart=/opt/nimble-stt/.venv/bin/uvicorn deploy.local_stt_service.app:app --host ${HOST} --port ${PORT}
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target
